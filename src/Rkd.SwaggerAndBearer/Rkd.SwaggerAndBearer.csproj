@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>Rkd.SwaggerAndBearer</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Rodrigo Kmiecik</Authors>
+    <Company>rkd.com.br</Company>
+    <Product>Rkd.SwaggerAndBearer Nuget</Product>
+
+    <PackageDescription>Swagger + JWT toolkit for ASP.NET Core (.NET 8+). Provides ready-to-use Swagger/OpenAPI with API versioning, lowercase routes, XML comments, and optional Basic Auth protection for Swagger UI. Always-on JWT Bearer authentication with fluent APIs to generate and validate tokens. Minimal setup: one line for JWT auth, two lines for Swagger and versioning. Secure, production-ready Web APIs with developer-friendly defaults.</PackageDescription>
+
+    <Description>Rkd.SwaggerAndBearer is a plug-and-play toolkit for ASP.NET Core Web APIs (.NET 8+). It bundles Swagger/OpenAPI setup with API versioning, lowercase routes, and XML comments, plus optional Basic Auth for Swagger UI. JWT Bearer authentication is always enabled and configured via appsettings.json. Includes fluent APIs for token management: JwtTokenGenerator creates OAuth2-style tokens with unlimited claims, and JwtTokenValidator validates signature, issuer, audience, and lifetime. Minimal integration: 3 lines in Program.cs for full Swagger + JWT support.</Description>
+
+    <RepositoryUrl>https://github.com/rkdcoder/Rkd.SwaggerAndBearer</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/rkdcoder/Rkd.SwaggerAndBearer</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageIcon>icon.png</PackageIcon>
+
+    <PackageTags>swagger;openapi;jwt;authentication;authorization;bearer;token;aspnetcore;webapi;security;fluentapi;versioning;documentation;swagger-ui;basic-auth;dotnet</PackageTags>
+
+    <Title>Rkd.SwaggerAndBearer</Title>
+    <Summary>Swagger + JWT (generate and validate) toolkit for ASP.NET Core Web APIs</Summary>
+    <ReadMe>README.md</ReadMe>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Asp.Versioning.Mvc" Version="8.1.0" />
+    <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="8.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.19" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.14.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="9.0.4" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="9.0.4" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.14.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Media\icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
