@@ -14,6 +14,7 @@
 * **Swagger UI protection** via **Basic Auth** (config-driven)
 * **Always-on Bearer (JWT) support** in Swagger
 * **Fluent API** to **generate** and **validate** JWTs (issuer, audience, expiry, infinite custom claims)
+* **Optional** ability to **ignore `nbf` claim** when generating/validating tokens, avoiding clock skew issues across servers
 * Minimal, production-ready setup: 1 line for JWT auth, 2 lines for Swagger+Versioning
 
 ---
@@ -36,7 +37,8 @@ dotnet add package Rkd.SwaggerAndBearer
     "Authority": "https://myauthority.com",
     "Audience": "https://myaudience.com",
     "MinutesToExpireJwt": 15,
-    "Secret": "MySuperAndStrongSecretToProtectJwt"
+    "Secret": "MySuperAndStrongSecretToProtectJwt",
+    "IgnoreNbf": true
   },
   "Swagger": {
     "Title": "My Swagger Title",
@@ -51,6 +53,8 @@ dotnet add package Rkd.SwaggerAndBearer
   }
 }
 ```
+
+> ⚙️ **IgnoreNbf**: when `true`, the generator will not include `nbf` in tokens and the validator will skip checking it. This prevents invalidation of tokens in environments where servers may have small clock drifts.
 
 ---
 
@@ -95,6 +99,8 @@ var token = JwtTokenGenerator.FromConfiguration(cfg)
     .Generate();
 ```
 
+> If `IgnoreNbf` is true in configuration, the generated token will not include `nbf`.
+
 ---
 
 ## Validate JWT (Fluent API)
@@ -108,7 +114,7 @@ var principal = JwtTokenValidator.FromConfiguration(cfg)
     .Validate(out var validatedToken);
 ```
 
-Validates **signature**, **issuer**, **audience**, **lifetime**, **clock skew** — does not require custom claims.
+Validates **signature**, **issuer**, **audience**, **lifetime**, **clock skew**. If `IgnoreNbf` is enabled, the validator will not enforce `nbf` checks.
 
 ---
 
@@ -162,6 +168,7 @@ public class AuthController : ControllerBase
 * **JWT Auth**: always enabled, configured from appsettings
 * **JWT Generator (Fluent API)**: build tokens with infinite claims
 * **JWT Validator (Fluent API)**: validates signature, issuer, audience, expiry
+* **IgnoreNbf support**: avoid issues with clock skew across servers
 * **Minimal integration**: ready-to-use with 3 lines in `Program.cs`
 
 ---

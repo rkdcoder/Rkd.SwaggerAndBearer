@@ -74,7 +74,7 @@ namespace Rkd.SwaggerAndBearer.Jwt
                 issuer: _opts.Authority,
                 audience: _opts.Audience,
                 claims: list,
-                notBefore: now,
+                notBefore: _opts.IgnoreNbf ? null : now, // se true, não cria nbf
                 expires: expires,
                 signingCredentials: creds);
 

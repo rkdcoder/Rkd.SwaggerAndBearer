@@ -32,6 +32,10 @@ namespace Rkd.SwaggerAndBearer.Jwt
             return this;
         }
 
+        /// <summary>
+        /// Se true (default), valida expiração (sempre) e, se IgnoreNbf==false, também valida NotBefore.
+        /// Se false, não valida tempos (exp/nbf).
+        /// </summary>
         public JwtTokenValidator ValidateLifetime(bool validate = true)
         {
             _validateLifetime = validate;
@@ -63,8 +67,33 @@ namespace Rkd.SwaggerAndBearer.Jwt
                 ValidateAudience = !string.IsNullOrWhiteSpace(_opts.Audience),
                 ValidAudience = _opts.Audience,
 
-                ValidateLifetime = _validateLifetime,
-                ClockSkew = _clockSkew
+                ValidateLifetime = _validateLifetime,   // precisa estar true para chamar o LifetimeValidator
+                ClockSkew = _clockSkew,
+
+                // ➜ Validador customizado: sempre valida exp; valida nbf somente se IgnoreNbf == false
+                LifetimeValidator = (nbf, exp, token, parameters) =>
+                {
+                    var now = DateTime.UtcNow;
+
+                    // exp obrigatório quando fornecido
+                    if (exp.HasValue)
+                    {
+                        // expira se agora > exp + skew
+                        if (now > exp.Value.Add(_clockSkew))
+                            return false;
+                    }
+
+                    // valida nbf apenas se NÃO estiver ignorando
+                    if (!_opts.IgnoreNbf && nbf.HasValue)
+                    {
+                        // inválido se agora < nbf - skew
+                        if (now < nbf.Value.Subtract(_clockSkew))
+                            return false;
+                    }
+
+                    // sem exp/nbf ou dentro das janelas => ok
+                    return true;
+                }
             };
 
             return handler.ValidateToken(_token, parms, out validatedToken);
