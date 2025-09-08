@@ -42,6 +42,10 @@ namespace Rkd.SwaggerAndBearer.Configuration
                     });
             }
 
+            // Filtros / Ordenação de Tags
+            if (_runtime.AlphabeticalTags)
+                options.DocumentFilter<AlphabeticalDocumentFilter>();
+
             // Filtros / XML comments
             if (_runtime.LowercasePaths)
                 options.DocumentFilter<RouteLowercaseDocumentFilter>();

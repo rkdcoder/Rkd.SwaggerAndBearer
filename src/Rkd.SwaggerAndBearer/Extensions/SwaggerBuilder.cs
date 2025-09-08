@@ -7,6 +7,13 @@ namespace Rkd.SwaggerAndBearer.Extensions
     {
         internal readonly SwaggerRuntimeOptions Runtime = new();
 
+        /// <summary>Habilita/desabilita a ordenação alfabética das tags (controllers) (default: true).</summary>
+        public SwaggerBuilder WithAlphabeticalTags(bool enabled = true)
+        {
+            Runtime.AlphabeticalTags = enabled;
+            return this;
+        }
+
         /// <summary>Habilita/desabilita o filtro que deixa as rotas em lowercase (default: true).</summary>
         public SwaggerBuilder WithLowercasePaths(bool enabled = true)
         {
