@@ -31,7 +31,7 @@ namespace Rkd.SwaggerAndBearer.Extensions
                 // Ordena desc para mostrar versões mais novas primeiro
                 foreach (var desc in provider.ApiVersionDescriptions.OrderByDescending(d => d.ApiVersion))
                 {
-                    c.SwaggerEndpoint($"/swagger/{desc.GroupName}/swagger.json",
+                    c.SwaggerEndpoint($"{desc.GroupName}/swagger.json",
                         $"{(string.IsNullOrWhiteSpace(doc.Title) ? "API" : doc.Title)} {desc.ApiVersion}");
                 }
 
