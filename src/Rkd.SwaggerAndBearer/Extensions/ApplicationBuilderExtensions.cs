@@ -35,6 +35,8 @@ namespace Rkd.SwaggerAndBearer.Extensions
                         $"{(string.IsNullOrWhiteSpace(doc.Title) ? "API" : doc.Title)} {desc.ApiVersion}");
                 }
 
+                c.ConfigObject.AdditionalItems["tagsSorter"] = "alpha";
+
                 c.DisplayRequestDuration();
                 c.DocExpansion(Swashbuckle.AspNetCore.SwaggerUI.DocExpansion.None);
             });

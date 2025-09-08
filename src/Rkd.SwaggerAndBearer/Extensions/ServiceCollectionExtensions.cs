@@ -33,7 +33,6 @@ namespace Rkd.SwaggerAndBearer.Extensions
             configure?.Invoke(builder);
             services.Configure<SwaggerRuntimeOptions>(opts =>
             {
-                opts.AlphabeticalTags = builder.Runtime.AlphabeticalTags;
                 opts.LowercasePaths = builder.Runtime.LowercasePaths;
                 opts.IncludeXmlComments = builder.Runtime.IncludeXmlComments;
             });
